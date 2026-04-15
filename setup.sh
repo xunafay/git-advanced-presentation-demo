@@ -67,12 +67,17 @@ update ../commit9/
 git add .
 git commit -m "wip: debug logging"
 
-git checkout master
+git checkout main
 
 # commit 10
 update ../commit10/
 git add .
 git commit -m "chore: update readme"
+
+# setup remote and push
+git remote add origin git@github.com:xunafay/demo-repo.git
+git push --force -u origin --all
+git remote set-head origin main
 
 echo ""
 echo ""
