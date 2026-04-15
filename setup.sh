@@ -3,6 +3,7 @@
 set -e
 
 REPO_NAME="repo"
+REMOTE="git@github.com:xunafay/demo-repo.git"
 rm -rf $REPO_NAME
 cargo init $REPO_NAME --bin
 cd $REPO_NAME
@@ -75,7 +76,7 @@ git add .
 git commit -m "chore: update readme"
 
 # setup remote and push
-git remote add origin git@github.com:xunafay/demo-repo.git
+git remote add origin $REMOTE
 git push --force -u origin --all
 git remote set-head origin main
 
