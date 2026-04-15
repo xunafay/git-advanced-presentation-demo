@@ -80,6 +80,20 @@ git remote add origin $REMOTE
 git push --force -u origin --all
 git remote set-head origin main
 
+if ! command -v gh &> /dev/null
+then
+    echo "gh could not be found, skipping stack init"
+    exit
+else
+    if ! gh extension list | grep -q "stack"
+    then
+        echo "gh stack extension not found, skipping stack init"
+        exit
+    else
+        gh stack init feature/a feature/b feature/c
+    fi
+fi
+
 echo ""
 echo ""
 
